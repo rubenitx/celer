@@ -137,8 +137,8 @@ assert.equal(formatSql("select a from t where x = 1", "postgres"), "SELECT a\nFR
   const bare = parseSettingsFile(JSON.stringify({ theme: "custom:t9" }));
   assert.equal(bare.patch.theme, "custom:t9", "without custom themes in the file, a custom choice is kept (it falls back when missing)");
   assert.equal(parseSettingsFile(JSON.stringify({ theme: "custom:<script>" })).patch.theme, undefined, "a malformed id is refused");
-  // The theme editor has its own section in the General group; every section belongs to a group.
-  assert.equal(SETTINGS_SECTIONS.find((s) => s.id === "theme")?.group, "General");
+  // The theme editor is gone from this build; every section belongs to a group.
+  assert.equal(SETTINGS_SECTIONS.find((s) => s.id === "theme"), undefined);
   for (const section of SETTINGS_SECTIONS) assert.ok(["General", "Editor", "Conexiones", "IA y MCP"].includes(section.group), `${section.id} has a group`);
 }
 

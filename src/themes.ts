@@ -459,16 +459,10 @@ export function resolveTheme(
   choice: string,
   options: { systemDark: boolean; lightChoice: string; darkChoice: string; themes: CustomTheme[] },
 ): { base: BuiltinTheme; custom: CustomTheme | null; id: string } {
-  let id = choice;
-  if (id === "system") id = options.systemDark ? options.darkChoice : options.lightChoice;
-  if (id === "system") id = options.systemDark ? "dark" : "light";
-  if (id.startsWith(CUSTOM_PREFIX)) {
-    const custom = options.themes.find((theme) => `${CUSTOM_PREFIX}${theme.id}` === id);
-    if (custom) return { base: custom.base, custom, id };
-    id = options.systemDark ? "dark" : "light";
-  }
-  const builtin = BUILTIN_THEMES.find((theme) => theme.id === id);
-  return { base: builtin?.id ?? "dark", custom: null, id: builtin?.id ?? "dark" };
+  // This build ships one look only: whatever the settings say, it is Gentleman Sexy.
+  void choice;
+  void options;
+  return { base: "gentleman", custom: null, id: "gentleman" };
 }
 
 export function isLightBase(base: BuiltinTheme): boolean {

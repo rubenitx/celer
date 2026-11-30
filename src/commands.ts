@@ -49,7 +49,6 @@ import { pickComparison } from "./resultCompare";
 import { openErrorLog } from "./errorLog";
 import { openMyReports, openReport } from "./reportStore";
 import { focusPanel } from "./focus";
-import { openThemeEditor } from "./themeStore";
 import { exportConnections, importConnections } from "./connManage";
 import { openTestData } from "./testDataRun";
 
@@ -66,17 +65,7 @@ export interface Command {
   unsupported?: () => string | null;
 }
 
-const THEMES: { id: ThemeName; label: string }[] = [
-  { id: "dark", label: "Celer Oscuro" },
-  { id: "light", label: "Celer Claro" },
-  { id: "darcula", label: "Darcula" },
-  { id: "fjord", label: "Fjord" },
-  { id: "gentleman", label: "Gentleman Sexy" },
-  { id: "sand", label: "Sand" },
-  { id: "contrast", label: "Alto contraste oscuro" },
-  { id: "contrast-light", label: "Alto contraste claro" },
-  { id: "system", label: "Seguir al sistema" },
-];
+const THEMES: { id: ThemeName; label: string }[] = [{ id: "gentleman", label: "Gentleman Sexy" }];
 
 export const themeChoices = THEMES;
 
@@ -157,7 +146,6 @@ export function commands(): Command[] {
     { id: "test-data", label: "Generar datos de prueba", group: "Datos", hint: "Llena la tabla abierta con datos realistas y válidos: insertados, como script o en CSV / JSON", run: () => { const tab = activeTab(); if (tab?.kind === "table") void openTestData(tab.connId, tab.obj); }, enabled: () => { const tab = activeTab(); return tab?.kind === "table" && tab.obj.kind === "table"; } },
     { id: "reload-table", label: "Recargar tabla", group: "Datos", run: () => { const tab = activeTab(); if (tab?.kind === "table") void reloadTableSafe(tab.id); }, enabled: () => activeTab()?.kind === "table" },
     { id: "settings", label: "Ajustes…", group: "Preferencias", run: () => setState("settingsOpen", true) },
-    { id: "theme-editor", label: "Editor de tema…", group: "Tema", run: () => openThemeEditor("") },
     { id: "zebra", label: "Filas alternas en la tabla de resultados", group: "Preferencias", run: () => void saveSettings({ zebra: !state.settings.zebra }) },
     { id: "density", label: "Densidad: compacta / cómoda", group: "Preferencias", run: () => void saveSettings({ density: state.settings.density === "compact" ? "comfortable" : "compact" }) },
     { id: "font-up", label: "Aumentar tamaño del editor", group: "Preferencias", run: () => void saveSettings({ editorFontSize: Math.min(24, state.settings.editorFontSize + 1) }) },
@@ -175,9 +163,6 @@ export function commands(): Command[] {
   ];
   for (const theme of THEMES) {
     list.push({ id: `theme-${theme.id}`, label: `Tema: ${theme.label}`, group: "Tema", run: () => void saveSettings({ theme: theme.id }) });
-  }
-  for (const theme of state.settings.customThemes) {
-    list.push({ id: `theme-custom-${theme.id}`, label: `Tema: ${theme.name}`, hint: "Tema propio", group: "Tema", run: () => void saveSettings({ theme: `custom:${theme.id}` }) });
   }
   // The other windows open now ("window:" commands are not offered for shortcuts: the windows come and go).
   for (const w of otherFullWindows()) {

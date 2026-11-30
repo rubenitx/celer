@@ -1,10 +1,8 @@
-import { Pencil, Plus } from "lucide-solid";
 import { For } from "solid-js";
-import { themeChoices } from "../../commands";
-import { applyTheme, saveSettings, state } from "../../state";
+import { saveSettings, state } from "../../state";
 import { themeVars, type CustomTheme } from "../../themes";
-import { activeCustomTheme, choiceOf, openThemeEditor, setAccent } from "../../themeStore";
-import { ACCENTS, type ThemeChoice } from "../../types";
+import { activeCustomTheme, setAccent } from "../../themeStore";
+import { ACCENTS } from "../../types";
 import { GibSettings } from "../GibSettings";
 import { Field, NumberStepper } from "./controls";
 
@@ -15,77 +13,15 @@ export function AppearanceSection() {
   const accent = () => activeCustomTheme()?.colors["--accent"] ?? s().accent;
   /** The colour picker takes only #rrggbb: a theme's rgb()/hsl() accent shows the global one there. */
   const accentHex = () => (/^#[0-9a-f]{6}$/i.test(accent()) ? accent() : s().accent);
-  /** What «Seguir al sistema» may pick for each mode: every theme but "system" itself, custom ones included. */
-  const choices = () => [
-    ...themeChoices.filter((theme) => theme.id !== "system").map((theme) => ({ id: theme.id as string, label: theme.label })),
-    ...s().customThemes.map((theme) => ({ id: choiceOf(theme) as string, label: theme.name })),
-  ];
   return (
     <>
-      <div class="settings-title-row">
-        <h4 data-setting="Tema">Tema</h4>
-        <span class="spacer" />
-        <button type="button" class="btn tiny" onClick={() => openThemeEditor("")}><Pencil size={12} /> Editor de tema</button>
-      </div>
+      <h4 data-setting="Tema">Tema</h4>
       <div class="theme-grid">
-        <For each={themeChoices}>
-          {(theme) => (
-            <button
-              type="button"
-              class="theme-card"
-              classList={{ on: s().theme === theme.id }}
-              onMouseEnter={() => applyTheme(state.settings, theme.id)}
-              onMouseLeave={() => applyTheme()}
-              onClick={() => void saveSettings({ theme: theme.id as ThemeChoice })}
-            >
-              <ThemePreview theme={theme.id} />
-              <span>{theme.label}</span>
-            </button>
-          )}
-        </For>
-        <For each={s().customThemes}>
-          {(theme) => (
-            <div class="theme-card custom" classList={{ on: s().theme === choiceOf(theme) }}>
-              <button
-                type="button"
-                class="theme-card-pick"
-                onMouseEnter={() => applyTheme(state.settings, choiceOf(theme))}
-                onMouseLeave={() => applyTheme()}
-                onClick={() => void saveSettings({ theme: choiceOf(theme) })}
-              >
-                <ThemePreview theme={theme.base} custom={theme} />
-                <span>{theme.name}</span>
-              </button>
-              <button
-                type="button"
-                class="icon-btn tiny theme-card-edit"
-                title={`Editar «${theme.name}»`}
-                aria-label={`Editar «${theme.name}»`}
-                onClick={() => openThemeEditor(theme.id)}
-              >
-                <Pencil size={11} />
-              </button>
-            </div>
-          )}
-        </For>
-        <button type="button" class="theme-card new" onClick={() => openThemeEditor("new")}>
-          <span class="theme-new-icon"><Plus size={18} /></span>
-          <span>Nuevo tema…</span>
-        </button>
+        <div class="theme-card on">
+          <ThemePreview theme="gentleman" />
+          <span>Gentleman Sexy</span>
+        </div>
       </div>
-      <div class="form-row system-themes">
-        <Field label="Con el sistema en modo claro">
-          <select value={s().systemLight} onChange={(event) => void saveSettings({ systemLight: event.currentTarget.value as ThemeChoice })}>
-            <For each={choices()}>{(item) => <option value={item.id}>{item.label}</option>}</For>
-          </select>
-        </Field>
-        <Field label="Con el sistema en modo oscuro">
-          <select value={s().systemDark} onChange={(event) => void saveSettings({ systemDark: event.currentTarget.value as ThemeChoice })}>
-            <For each={choices()}>{(item) => <option value={item.id}>{item.label}</option>}</For>
-          </select>
-        </Field>
-      </div>
-      <p class="settings-note">«Seguir al sistema» usa estos dos; también pueden ser temas propios.</p>
       <h4 data-setting="Color de acento">Color de acento</h4>
       <div class="swatches">
         <For each={ACCENTS}>

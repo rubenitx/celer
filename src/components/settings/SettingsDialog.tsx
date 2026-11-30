@@ -5,7 +5,6 @@ import { api, errorText, isTauri } from "../../api";
 import { applyTheme, notify, saveSettings, setState, state } from "../../state";
 import { exportSettings, parseSettingsFile, resetPatch, searchSettings, SETTINGS_GROUPS, SETTINGS_SECTIONS, type SettingsSectionInfo } from "../../settingsSections";
 import { confirmLeaveThemeEditor } from "../../themeStore";
-import { ThemeEditor } from "../ThemeEditor";
 import type { Settings } from "../../types";
 import { Dialog } from "../Modals";
 import { AiSettings } from "../AiSettings";
@@ -27,7 +26,6 @@ import { WindowSection } from "./WindowSection";
  */
 export const SECTION_VIEWS: Record<string, () => JSX.Element> = {
   appearance: AppearanceSection,
-  theme: ThemeEditor,
   editor: EditorSection,
   results: ResultsSection,
   execution: ExecutionSection,

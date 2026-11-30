@@ -399,9 +399,9 @@ export interface UpdateInfo {
 }
 
 export const defaultSettings: Settings = {
-  theme: "dark",
-  systemLight: "light",
-  systemDark: "dark",
+  theme: "gentleman",
+  systemLight: "gentleman",
+  systemDark: "gentleman",
   customThemes: [],
   accent: "#D97757",
   fontSize: 13,

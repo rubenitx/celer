@@ -44,13 +44,6 @@ export const SETTINGS_SECTIONS: SettingsSectionInfo[] = [
     resetNote: "Tus temas propios no se borran.",
   },
   {
-    id: "theme",
-    label: "Editor de tema",
-    group: "General",
-    items: ["Editor de tema", "Temas propios", "Importar un tema", "Exportar un tema", "Contraste", "Fuente de la interfaz", "Radio de las esquinas", "Sombras", "Velocidad de las animaciones"],
-    keys: [],
-  },
-  {
     id: "editor",
     label: "Editor",
     group: "Editor",

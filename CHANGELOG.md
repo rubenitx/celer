@@ -12,6 +12,10 @@ All notable changes to Celer are documented here. The format follows
 - «Gentleman Sexy», a built-in dark theme in pinks, magentas and gold.
 - A pink Celer logo and app icon, to match Gentleman Sexy.
 
+### Removed
+
+- Every theme but Gentleman Sexy, the theme editor and custom themes.
+
 ## [2.5.0] - 2026-11-26
 
 ### Added

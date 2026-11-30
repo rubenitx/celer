@@ -118,16 +118,12 @@ assert.deepEqual(readCustomThemes(undefined), []);
 // ---- choosing: built-in, custom, system light/dark, a deleted custom theme
 const themes = [edited];
 const pick = (choice: string, systemDark: boolean, lightChoice = "light", darkChoice = "dark") => resolveTheme(choice, { systemDark, lightChoice, darkChoice, themes });
-assert.equal(pick("sand", true).base, "sand");
-assert.equal(pick(`${CUSTOM_PREFIX}a1`, false).base, "fjord");
-assert.equal(pick(`${CUSTOM_PREFIX}a1`, false).custom?.id, "a1");
-assert.equal(pick("system", false).base, "light");
-assert.equal(pick("system", true).base, "dark");
-assert.equal(pick("system", true, "light", `${CUSTOM_PREFIX}a1`).custom?.id, "a1", "a custom theme follows the system's dark mode");
-assert.equal(pick("system", false, "contrast-light", `${CUSTOM_PREFIX}a1`).base, "contrast-light");
-assert.equal(pick(`${CUSTOM_PREFIX}gone`, true).base, "dark", "a deleted theme falls back");
-assert.equal(pick(`${CUSTOM_PREFIX}gone`, false).custom, null);
-assert.equal(pick("system", true, "light", "system").base, "dark");
+// This build has one look: every stored choice (built-in, system, custom, deleted) resolves to Gentleman Sexy.
+for (const choice of ["dark", "light", "sand", "system", `${CUSTOM_PREFIX}a1`, `${CUSTOM_PREFIX}gone`, "gentleman"]) {
+  for (const dark of [true, false]) {
+    assert.deepEqual(pick(choice, dark), { base: "gentleman", custom: null, id: "gentleman" }, `${choice} resolves to gentleman`);
+  }
+}
 
 // ---- every editable token exists in App.css, every contrast pair names editable tokens
 const css = readFileSync(new URL("../src/App.css", import.meta.url), "utf8");
