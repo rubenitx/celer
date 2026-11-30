@@ -6,6 +6,10 @@ All notable changes to Celer are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Gib can wear a gentleman's mustache: «Bigote» in Ajustes › Apariencia › Gib.
+
 ## [2.5.0] - 2026-11-26
 
 ### Added

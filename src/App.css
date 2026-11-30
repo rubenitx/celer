@@ -1720,7 +1720,8 @@ table.meta td.fk-action .btn { display: inline-flex; align-items: center; gap: 4
 :root[data-gib-acc~="cap"] .gib:not(.acc-own) .acc-cap, .gib.acc-cap .acc-cap,
 :root[data-gib-acc~="glasses"] .gib:not(.acc-own) .acc-glasses, .gib.acc-glasses .acc-glasses,
 :root[data-gib-acc~="headphones"] .gib:not(.acc-own) .acc-headphones, .gib.acc-headphones .acc-headphones,
-:root[data-gib-acc~="scarf"] .gib:not(.acc-own) .acc-scarf, .gib.acc-scarf .acc-scarf { display: inline; }
+:root[data-gib-acc~="scarf"] .gib:not(.acc-own) .acc-scarf, .gib.acc-scarf .acc-scarf,
+:root[data-gib-acc~="mustache"] .gib:not(.acc-own) .acc-mustache, .gib.acc-mustache .acc-mustache { display: inline; }
 /* The laptop pose already wears its own glasses. */
 .gib.pose-laptop .acc-glasses { display: none !important; }
 /* Not looking at the cursor: thinking, asleep, at work, and while an idle activity directs the eyes. */

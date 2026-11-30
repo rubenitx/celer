@@ -3,7 +3,7 @@
 // applyTheme) and every Gib picks it up from there through CSS (App.css, "Gib: personalisation").
 
 export type GibPose = "poker" | "laptop" | "monday" | "icon";
-export const GIB_ACCESSORIES = ["cap", "glasses", "headphones", "scarf"] as const;
+export const GIB_ACCESSORIES = ["cap", "glasses", "headphones", "scarf", "mustache"] as const;
 export type GibAccessory = (typeof GIB_ACCESSORIES)[number];
 /** Poses the companion can wear while idle (in the order the settings offer them). */
 export const COMPANION_POSES: GibPose[] = ["poker", "monday", "icon", "laptop"];

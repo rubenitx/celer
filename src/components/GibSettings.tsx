@@ -7,7 +7,7 @@ import { REACTIONS_PER_HOUR } from "../gib/reactions";
 import { saveGib, state } from "../state";
 import { ACCENTS } from "../types";
 
-const ACCESSORY_LABEL: Record<GibAccessory, string> = { cap: "Gorra", glasses: "Gafas", headphones: "Cascos", scarf: "Bufanda" };
+const ACCESSORY_LABEL: Record<GibAccessory, string> = { cap: "Gorra", glasses: "Gafas", headphones: "Cascos", scarf: "Bufanda", mustache: "Bigote" };
 const POSE_LABEL: Record<GibPose, string> = { poker: "De pie", monday: "Recién levantado", icon: "Solo la cabeza", laptop: "Con el portátil" };
 const CLASSIC = "#1B1C21";
 const FREQUENCY_LABEL: Record<GibFrequency, string> = { rare: "Poco", normal: "Normal", often: "A menudo" };

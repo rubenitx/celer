@@ -91,6 +91,7 @@ assert.deepEqual(normalizeGibLook({ color: "#3B82F6", accessories: ["scarf", "ca
   name: "Bob el mono",
   pose: "icon",
 }, "colour lowercased, unknown and repeated accessories dropped (in a fixed order), name tidied");
+assert.deepEqual(normalizeGibLook({ accessories: ["mustache", "glasses", "mustache"] }).accessories, ["glasses", "mustache"], "the mustache is an accessory");
 assert.equal(normalizeGibLook({ color: "red" }).color, "classic", "only #rrggbb, classic or accent");
 assert.equal(normalizeGibLook({ color: "accent" }).color, "accent");
 assert.equal(normalizeGibLook({ pose: "dancing" }).pose, "poker");
