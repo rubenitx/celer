@@ -74,7 +74,7 @@ body { overflow: hidden; user-select: none; }
 .progress-track { height: 10px; border-radius: 6px; background: color-mix(in srgb, var(--text) 9%, transparent); overflow: hidden; }
 .progress-fill {
   position: relative; height: 100%; border-radius: 6px; transition: width 180ms linear;
-  background: linear-gradient(90deg, #ffa15c, #f26b2a 60%, #d9481c);
+  background: linear-gradient(90deg, #ff8cc6, #ff4da6 60%, #d6247e);
   overflow: hidden;
 }
 .progress-fill::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.45) 50%, transparent 70%); animation: shimmer 1.3s linear infinite; }

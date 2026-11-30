@@ -5,13 +5,13 @@
       <stop offset="1" stop-color="#141210"/>
     </linearGradient>
     <radialGradient id="glow" cx="440" cy="512" r="420" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#F27A3A" stop-opacity=".30"/>
-      <stop offset="1" stop-color="#F27A3A" stop-opacity="0"/>
+      <stop stop-color="#FF5FB0" stop-opacity=".30"/>
+      <stop offset="1" stop-color="#FF5FB0" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="ember" x1="230" y1="250" x2="660" y2="780" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFA15C"/>
-      <stop offset=".55" stop-color="#F26B2A"/>
-      <stop offset="1" stop-color="#D9481C"/>
+      <stop stop-color="#FF8CC6"/>
+      <stop offset=".55" stop-color="#FF4DA6"/>
+      <stop offset="1" stop-color="#D6247E"/>
     </linearGradient>
     <linearGradient id="bar" x1="400" y1="0" x2="910" y2="0" gradientUnits="userSpaceOnUse">
       <stop stop-color="#FBF6EF"/>

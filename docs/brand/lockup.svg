@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 128" fill="none">
   <defs>
     <linearGradient id="ember" x1="24" y1="20" x2="108" y2="112" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FF8A3D"/>
-      <stop offset="1" stop-color="#E8571A"/>
+      <stop stop-color="#FF8CC6"/>
+      <stop offset="1" stop-color="#E0338F"/>
     </linearGradient>
   </defs>
   <path d="M89.5 38.5A36 36 0 1 0 89.5 89.5" stroke="url(#ember)" stroke-width="16" stroke-linecap="round"/>

@@ -56,7 +56,7 @@
       <rect x="44" y="176" width="112" height="52" rx="7" fill="url(#laptop-lid)" stroke="#5A616D" stroke-width="1.2"/>
       <rect x="47" y="179" width="106" height="2" rx="1" fill="#FFFFFF" opacity=".08"/>
       <g class="laptop-mark" transform="translate(100 202)">
-        <path d="M6.2 -6.5A9 9 0 1 0 6.2 6.5" stroke="#F26B2A" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M6.2 -6.5A9 9 0 1 0 6.2 6.5" stroke="#FF4DA6" stroke-width="3.6" stroke-linecap="round"/>
         <rect x="-1.5" y="-4.2" width="10" height="2" rx="1" fill="#E7EBF2"/>
         <rect x="-3.5" y="-1" width="14" height="2" rx="1" fill="#E7EBF2"/>
         <rect x="-1.5" y="2.2" width="10" height="2" rx="1" fill="#E7EBF2"/>
@@ -64,10 +64,10 @@
       <rect x="38" y="226" width="124" height="6" rx="3" fill="#6A717D"/>
     </g>
     <!-- Bits of code floating up from the keyboard. -->
-    <g class="bits" stroke="#F26B2A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <g class="bits" stroke="#FF4DA6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
       <path class="bit b1" d="M30 186l-5 5 5 5M38 186l5 5-5 5"/>
       <path class="bit b2" d="M168 182c-3 0-4 1.5-4 4v2c0 1.5-1 2.5-2.5 2.5 1.5 0 2.5 1 2.5 2.5v2c0 2.5 1 4 4 4"/>
-      <circle class="bit b3" cx="172" cy="200" r="1.6" fill="#F26B2A" stroke="none"/>
+      <circle class="bit b3" cx="172" cy="200" r="1.6" fill="#FF4DA6" stroke="none"/>
     </g>
     <g class="g-head">
       <g>

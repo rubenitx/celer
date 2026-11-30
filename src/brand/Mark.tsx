@@ -8,9 +8,9 @@ export function Mark(props: { size?: number; class?: string }) {
     <svg class={props.class} width={size()} height={size()} viewBox="150 220 780 584" fill="none" aria-hidden="true">
       <defs>
         <linearGradient id={id} x1="230" y1="250" x2="660" y2="780" gradientUnits="userSpaceOnUse">
-          <stop stop-color="#FFA15C" />
-          <stop offset=".55" stop-color="#F26B2A" />
-          <stop offset="1" stop-color="#D9481C" />
+          <stop stop-color="#FF8CC6" />
+          <stop offset=".55" stop-color="#FF4DA6" />
+          <stop offset="1" stop-color="#D6247E" />
         </linearGradient>
       </defs>
       <path d="M625.8 344.7A250 250 0 1 0 625.8 679.3" stroke={`url(#${id})`} stroke-width="118" stroke-linecap="round" />

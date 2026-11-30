@@ -10,6 +10,7 @@ All notable changes to Celer are documented here. The format follows
 
 - Gib can wear a gentleman's mustache: «Bigote» in Ajustes › Apariencia › Gib.
 - «Gentleman Sexy», a built-in dark theme in pinks, magentas and gold.
+- A pink Celer logo and app icon, to match Gentleman Sexy.
 
 ## [2.5.0] - 2026-11-26
 
