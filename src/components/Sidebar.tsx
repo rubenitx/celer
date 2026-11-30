@@ -40,8 +40,6 @@ import { importConnectionsItem } from "../migrate";
 import { openTestData } from "../testDataRun";
 import { withShortcut } from "../commands";
 import { unsupportedReason, type Feature } from "../engineCompat";
-import { compareWithMarked, isMarked, markForCompare, schemaCompare, schemaTitle } from "../schemaCompareRun";
-import { compareDataWithMarked, dataCompare, isTableMarked, markTableForCompare, tableTitle } from "../dataCompareRun";
 import { engineOf } from "../types";
 import { connLink, linkTitle } from "../connStatus";
 import { LinkDot } from "./LinkDot";
@@ -870,27 +868,13 @@ export function Sidebar() {
         { label: "Copiar estructura para IA", icon: "ai", run: () => void copySchemaForAi(connId, obj) },
         { separator: true },
       );
-      // Comparing the rows of two tables: mark one, then "Comparar datos con…" on the other (both under Comparar ›).
-      const tableRef = { connId, obj };
-      const marked = dataCompare.mark;
-      const compare: MenuItem[] = [{ label: isTableMarked(tableRef) ? "Marcada para comparar datos" : "Marcar para comparar datos", run: () => markTableForCompare(tableRef) }];
-      compare.push(
-        marked && !isTableMarked(tableRef)
-          ? { label: `Comparar datos con «${tableTitle(marked)}»`, run: () => void compareDataWithMarked(tableRef) }
-          : { label: "Comparar datos con…", disabled: true, title: "Marca antes otra tabla con «Marcar para comparar datos»" },
-      );
-      items.push({ label: "Comparar", icon: "compare", submenu: compare }, { separator: true });
     } else if (obj) {
       items.push({ label: "Abrir definición", icon: "code", run: () => void generateSql(connId, obj, "ddl") }, { separator: true });
     }
     // Diagram of a schema (or of a database on engines without schemas: Informix, ODBC).
     const schemaLevel = node.kind === "schema" || (node.kind === "database" && (kindOf(connId) === "informix" || kindOf(connId) === "odbc"));
     if (schemaLevel) {
-      const ref = { connId, path: node.path };
-      const mark = schemaCompare.mark;
-      items.push(feature("Diagrama entidad-relación", "er", connId, { icon: "diagram", run: () => void openErDiagram(connId, node.path) }));
-      if (mark && !isMarked(ref)) items.push(feature(`Comparar con «${schemaTitle(mark)}»`, "schemaCompare", connId, { icon: "compare", run: () => void compareWithMarked(ref) }));
-      items.push(feature(isMarked(ref) ? "Marcado para comparar" : "Marcar para comparar", "schemaCompare", connId, { icon: "compare", run: () => markForCompare(ref) }), { separator: true });
+      items.push(feature("Diagrama entidad-relación", "er", connId, { icon: "diagram", run: () => void openErDiagram(connId, node.path) }), { separator: true });
     }
     items.push(
       { label: "Nueva consola aquí", icon: "console", run: () => openQuery(connId) },

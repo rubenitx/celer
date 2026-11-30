@@ -15,6 +15,7 @@ All notable changes to Celer are documented here. The format follows
 ### Removed
 
 - Every theme but Gentleman Sexy, the theme editor and custom themes.
+- «Comparar esquemas» and «Comparar datos» from the explorer menus.
 
 ## [2.5.0] - 2026-11-26
 
