@@ -6,13 +6,31 @@ import { gibMs, motionMs } from "../motion";
 
 const sleep = (ms: number) => new Promise((resolve) => window.setTimeout(resolve, ms));
 
+/** What a gentleman does while the workspace loads (one at random, then the next ones in turn). */
+export const GENTLEMAN_LINES = [
+  "Atusándome el bigote…",
+  "Planchando la corbata…",
+  "Abrochándome los gemelos…",
+  "Sacando brillo a los zapatos…",
+  "Sirviendo el SQL con clase…",
+  "Peinándome con gomina…",
+];
+
 /**
  * Startup moment: Gib thinks while the workspace loads, gets an idea (bulb + smile)
  * and hops down to its spot in the status bar. Any key or click skips ahead.
  */
 export function Splash() {
   const [mood, setMood] = createSignal<GibMood>("think");
-  const [caption, setCaption] = createSignal("Preparando tu espacio de trabajo…");
+  let line = Math.floor(Math.random() * GENTLEMAN_LINES.length);
+  const [caption, setCaption] = createSignal(GENTLEMAN_LINES[line]);
+  let ready = false;
+  const turn = window.setInterval(() => {
+    if (ready) return;
+    line = (line + 1) % GENTLEMAN_LINES.length;
+    setCaption(GENTLEMAN_LINES[line]);
+  }, 450);
+  onCleanup(() => window.clearInterval(turn));
   const [leaving, setLeaving] = createSignal(false);
   const [gone, setGone] = createSignal(false);
   let overlay: HTMLDivElement | undefined;
@@ -50,7 +68,8 @@ export function Splash() {
     }
     await wait(Math.max(0, 1000 - (performance.now() - started)));
     setMood("idea");
-    setCaption("¡Listo!");
+    ready = true;
+    setCaption("¡Listo, caballero!");
     await wait(850);
     await finish(true);
   }
